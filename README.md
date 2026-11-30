@@ -1,0 +1,1 @@
+为了节省 token，让 Pi CLI 作为桌面 agent 的外包工具的 skill。
