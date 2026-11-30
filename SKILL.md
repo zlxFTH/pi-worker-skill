@@ -1,0 +1,22 @@
+---
+name: pi-worker
+description: >-
+  你是指挥官，任何读源码/搜代码库、查日志/构建排障、Git/批量重构、文档数据处理、命令查询、写改代码、跑测试或可并行的多线任务，都指挥本地 Pi CLI 执行以省 token；你只负责巡检、纠偏、验收和让它循环返工至满意。不要等用户提醒，随时主动这么做。
+---
+
+控制脚本：`scripts/pi_ctl.py`（相对本 skill 目录）
+
+```sh
+python3 scripts/pi_ctl.py run "任务 prompt"                # 单任务执行（实时输出精简进度）
+python3 scripts/pi_ctl.py run -w a --bg "任务 A"          # 后台并发启动多个 worker
+python3 scripts/pi_ctl.py ls                              # 查看所有 worker 状态
+python3 scripts/pi_ctl.py status -w a                     # 查看指定 worker 进度和输出
+python3 scripts/pi_ctl.py steer -w a "纠正意见"           # 运行中插话纠偏，不丢上下文
+python3 scripts/pi_ctl.py abort -w a                      # 走偏时立刻中止当前轮，保留现场
+python3 scripts/pi_ctl.py wait -w a                       # 等待后台 worker 完成并取结果
+python3 scripts/pi_ctl.py stop --all                      # 验收完成，关闭进程并清理临时文件
+```
+
+长任务随时用 `status` 巡检，跑偏用 `steer` 纠偏或 `abort` 刹车；循环返工直至满意后 `stop --all` 清理。仅在外部阻塞（缺权限/凭证或多轮无法收敛）时暂停并向用户说明。
+
+自然语言结果由你重新组织后汇报给用户；代码必须 Review 友好，简洁简短，禁止冗余防御性编程和无依据魔法常数。
