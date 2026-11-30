@@ -7,13 +7,13 @@ description: >-
 依赖 `uv` 管理 Python（未安装时先按官网安装：https://docs.astral.sh/uv/ ）。控制脚本：`scripts/pi_ctl.py`（相对本 skill 目录）
 
 ```sh
-uv run scripts/pi_ctl.py run "任务 prompt"                # 单任务执行（实时输出精简进度）
-uv run scripts/pi_ctl.py run -w a --bg "任务 A"          # 后台并发启动多个 worker
+uv run scripts/pi_ctl.py run "任务 prompt"               # 单任务执行（默认 worker 为 default）
+uv run scripts/pi_ctl.py run -w <name> --bg "任务"       # 后台并发启动多个 worker（-w 为任意名称字符串）
 uv run scripts/pi_ctl.py ls                              # 查看所有 worker 状态
-uv run scripts/pi_ctl.py status -w a                     # 查看指定 worker 进度和输出
-uv run scripts/pi_ctl.py steer -w a "纠正意见"           # 运行中插话纠偏，不丢上下文
-uv run scripts/pi_ctl.py abort -w a                      # 走偏时立刻中止当前轮，保留现场
-uv run scripts/pi_ctl.py wait -w a                       # 等待后台 worker 完成并取结果
+uv run scripts/pi_ctl.py status -w <name>                # 查看指定 worker 进度和输出
+uv run scripts/pi_ctl.py steer -w <name> "纠正意见"      # 运行中插话纠偏，不丢上下文
+uv run scripts/pi_ctl.py abort -w <name>                 # 走偏时立刻中止当前轮，保留现场
+uv run scripts/pi_ctl.py wait -w <name>                  # 等待后台 worker 完成并取结果
 uv run scripts/pi_ctl.py stop --all                      # 验收完成，关闭进程并清理临时文件
 ```
 
